@@ -948,7 +948,7 @@ const IM=.025,IR=(1+4.28)**(1/12)-1;
 const $=id=>document.getElementById(id);
 let store={users:{},session:null},cur=null;
 try{const s=localStorage.getItem('hexacred-v1');if(s)store=JSON.parse(s)}catch(e){}
-function persist(){if(cur){const u=store.users[cur];u.E=E;u.msgs=msgs;u.nid=nid}try{localStorage.setItem('hexacred-v1',JSON.stringify(store))}catch(e){}}
+function persist(){if(cur){const u=store.users[cur];u.E=E;u.msgs=msgs;u.nid=nid}try{localStorage.setItem('hexacred-v1',JSON.stringify(store))}catch(e){}try{window.FB&&window.FB.onPersist(cur,cur&&store.users[cur])}catch(e){}}
 const key=s=>{s=s.trim().toLowerCase();const d=s.replace(/\D/g,'');return s.includes('@')?s:d.length>=10?d:s};
 async function hash(pw,salt){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pw));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of salt+pw)h=(h*31+c.charCodeAt(0))|0;return'f'+h}}
 const newSalt=()=>Math.random().toString(36).slice(2,12);
@@ -969,7 +969,7 @@ function enter(k){
   if(!/^#(inicio|anotar|preco|conquista|fluxo|passaporte|diagnostico)$/.test(location.hash))location.hash='inicio';
   route();render();maybeTour();
 }
-function logout(){persist();cur=null;store.session=null;persist();$('app').hidden=true;$('auth').hidden=false;$('authbar').hidden=false;routed=false;$('in-pass').value='';tab(false);history.replaceState(null,'',location.pathname+location.search)}
+function logout(){persist();try{window.FB&&FB.signOut()}catch(e){}cur=null;store.session=null;persist();$('app').hidden=true;$('auth').hidden=false;$('authbar').hidden=false;routed=false;$('in-pass').value='';tab(false);history.replaceState(null,'',location.pathname+location.search)}
 let routed=false;
 function route(){
   if(!cur)return;let v=(location.hash||'#inicio').slice(1);if(v==='relatorio'){location.hash='passaporte';return}if(v==='pix'){location.hash='fluxo';return}if(!['inicio','anotar','preco','conquista','fluxo','passaporte','diagnostico'].includes(v))v='inicio';
@@ -983,18 +983,21 @@ addEventListener('hashchange',route);
 
 function tab(up){$('t-in').setAttribute('aria-selected',!up);$('t-up').setAttribute('aria-selected',up);$('f-in').hidden=up;$('f-up').hidden=!up}
 $('t-in').onclick=()=>tab(false);$('t-up').onclick=()=>tab(true);
-$('forgot').onclick=e=>{e.preventDefault();$('in-err').textContent='Na versão final, enviamos um código por SMS para você criar uma senha nova.'};
+$('forgot').onclick=async e=>{e.preventDefault();const k=key($('in-email').value);if(window.FB&&k.includes('@')){const r=await FB.reset(k);$('in-err').textContent=r.error||'Enviamos um link para '+k+' criar uma senha nova.';return}$('in-err').textContent='Na versão final, enviamos um código por SMS para você criar uma senha nova.'};
 $('f-in').onsubmit=async e=>{e.preventDefault();const k=key($('in-email').value),p=$('in-pass').value,u=store.users[k];
   if(!k||!p){$('in-err').textContent='Preencha e-mail ou celular e senha.';return}
+  if(window.FB&&k.includes('@')&&k!=='cida@exemplo.com'){$('in-err').textContent='Entrando…';const r=await FB.signIn(k,p);if(r.error){$('in-err').textContent=r.error;return}store.users[k]=r.user;$('in-err').textContent='';enter(k);return}
   if(!u||await hash(p,u.salt)!==u.hash){$('in-err').textContent='E-mail, celular ou senha não conferem.';return}
   $('in-err').textContent='';enter(k)};
 $('demo').onclick=async()=>{const k=await ensureDemo();$('in-email').value=k;$('in-pass').value='cida123';enter(k)};
 $('f-up').onsubmit=async e=>{e.preventDefault();const n=$('up-name').value.trim(),b=$('up-biz').value.trim(),k=key($('up-email').value),p=$('up-pass').value;
   const er=!n?'Escreva seu nome.':!b?'Conte o que você vende.':!k||!(k.includes('@')||/^\d{10,}$/.test(k))?'Use um e-mail ou celular com DDD.':p.length<6?'A senha precisa de pelo menos 6 caracteres.':!$('up-ok').checked?'Para continuar, marque a autorização de uso dos dados.':store.users[k]?'Já existe uma conta com esse e-mail ou celular. Tente entrar.':'';
   if(er){$('up-err').textContent=er;return}$('up-err').textContent='';
-  const salt=newSalt();
-  store.users[k]={name:n,short:first(n),biz:b,city:'',salt,hash:await hash(p,salt),E:[],nid:1,
+  if(window.FB&&!k.includes('@')){$('up-err').textContent='Use um e-mail para criar a conta.';return}
+  const salt=window.FB?'':newSalt();
+  store.users[k]={name:n,short:first(n),biz:b,city:'',salt,hash:window.FB?'':await hash(p,salt),E:[],nid:1,
     msgs:[{w:'bot',h:'Oi, '+esc(first(n))+'! Sua conta está criada. Sou sua mentora: pode me perguntar sobre preço, lucro ou crédito. Me conte a primeira venda ou gasto do dia, por exemplo: "vendi 2 '+esc(b.split(/\s+e\s+|,/)[0]||'produtos')+' de 20 no pix".',t:hm()}]};
+  if(window.FB){$('up-err').textContent='Criando sua conta…';const r=await FB.signUp(k,p,store.users[k]);if(r.error){delete store.users[k];$('up-err').textContent=r.error;return}$('up-err').textContent=''}
   location.hash='diagnostico';enter(k)};
 $('logout').onclick=logout;
 
@@ -1645,6 +1648,7 @@ addEventListener('keydown',e=>{if(tourEl().hidden)return;if(e.key==='Escape')end
   else if(e.key==='Tab'){const f=[...$('tcard').querySelectorAll('button:not([hidden])')];const a=f.indexOf(document.activeElement);if(e.shiftKey&&a<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&a===f.length-1){e.preventDefault();f[0].focus()}}});
 function maybeTour(){const u=U();if(u&&!u.tour&&location.hash==='#inicio'&&tourEl().hidden)setTimeout(()=>{if(location.hash==='#inicio'&&U()&&!U().tour)startTour()},700)}
 addEventListener('hashchange',maybeTour);
+window.CADERNINHO={enter,logout,store,key,get cur(){return cur}};
 applyPrefs();
 if(store.session&&store.users[store.session])enter(store.session);
 }
