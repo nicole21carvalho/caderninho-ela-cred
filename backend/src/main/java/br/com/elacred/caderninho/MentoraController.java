@@ -35,7 +35,7 @@ public class MentoraController {
 
     @GetMapping("/health")
     public Map<String, String> health() {
-        return Map.of("status", "ok");
+        return Map.of("status", "ok", "ia", MentoraService.ligada() ? "ligada" : "desligada");
     }
 
     @PostMapping("/mentora")
@@ -49,6 +49,10 @@ public class MentoraController {
             auth.verifyIdToken(authorization.substring(7));
         } catch (FirebaseAuthException e) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "login"));
+        }
+        if (!MentoraService.ligada()) {
+            // versão gratuita: o site responde com as dicas prontas
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(Map.of("error", "ia-desligada"));
         }
         try {
             return ResponseEntity.ok(Map.of("text", mentora.responder(pergunta.prompt())));

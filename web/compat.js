@@ -13,7 +13,7 @@
   async function sample(prompt) {
     const token = window.FB && await window.FB.token();
     if (!token) { const e = new Error('sem login'); e.code = 'not_granted'; throw e; }
-    const r = await fetch('/api/mentora', {
+    const r = await fetch((window.API_URL || '') + '/api/mentora', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
       body: JSON.stringify({ prompt })

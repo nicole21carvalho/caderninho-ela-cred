@@ -1,14 +1,26 @@
 {
   "hosting": {
     "public": "web",
-    "predeploy": ["node scripts/build-web.mjs"],
-    "ignore": ["firebase.json", "**/.*"],
-    "rewrites": [
-      { "source": "/api/**", "run": { "serviceId": "caderninho-api", "region": "southamerica-east1" } }
+    "predeploy": [
+      "node scripts/build-web.mjs"
+    ],
+    "ignore": [
+      "firebase.json",
+      "**/.*"
     ],
     "headers": [
-      { "source": "**/*.@(js|html)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+      {
+        "source": "**/*.@(js|html)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      }
     ]
   },
-  "firestore": { "rules": "firestore.rules" }
+  "firestore": {
+    "rules": "firestore.rules"
+  }
 }

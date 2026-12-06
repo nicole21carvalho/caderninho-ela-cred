@@ -11,3 +11,6 @@ window.FIREBASE_CONFIG = {
   appId: "..."
 };
 */
+
+// Endereço do back-end Java no Render (plano gratuito). Ex.: "https://caderninho-api.onrender.com"
+window.API_URL = "";

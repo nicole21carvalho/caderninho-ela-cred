@@ -31,8 +31,8 @@ Alguns recursos usam a plataforma de artifacts do Claude e funcionam completos s
 
 ```
 navegador ── Firebase Hosting (web/) ──► site
-    │                    └── /api/** ──► Cloud Run: backend/ (Java 21, Spring Boot)
-    │                                         └── Claude (Mentora com IA)
+    ├── Render (plano gratuito): backend/ (Java 21, Spring Boot)
+    │        └── Claude (Mentora com IA, opcional: só se houver chave)
     ├── Firebase Authentication (login por e-mail e senha)
     └── Cloud Firestore (users/{uid}: o caderninho de cada empreendedora)
 ```
@@ -52,15 +52,12 @@ navegador ── Firebase Hosting (web/) ──► site
 2. Cole o `firebaseConfig` do app Web em `web/firebase-config.js`.
 3. Publique as regras: `firebase deploy --only firestore:rules`.
 4. Site: `firebase deploy --only hosting`, ou automático pelo GitHub Actions com o segredo `FIREBASE_SERVICE_ACCOUNT`.
-5. Back-end (precisa do plano Blaze):
-   ```bash
-   printf '%s' "SUA_CHAVE" | gcloud secrets create ANTHROPIC_API_KEY --data-file=-
-   gcloud run deploy caderninho-api --source backend --region southamerica-east1 \
-     --allow-unauthenticated --set-secrets ANTHROPIC_API_KEY=ANTHROPIC_API_KEY:latest
-   ```
-   A API confere o token de login do Firebase em cada chamada, então `--allow-unauthenticated` só libera o acesso à porta.
+5. Back-end no [Render](https://render.com), plano gratuito e sem cartão: New > Blueprint > este repositório (usa o `render.yaml`). Depois copie o endereço do serviço (ex.: `https://caderninho-api.onrender.com`) para `window.API_URL` em `web/firebase-config.js`.
+   - No plano gratuito, o serviço dorme após uns 15 minutos sem uso, e a primeira chamada leva cerca de 1 minuto. Abra `/api/health` antes de uma apresentação.
+   - A API confere o token de login do Firebase em cada chamada, só com o ID do projeto (sem arquivo de credencial).
+   - A IA é opcional e paga por uso. Sem `ANTHROPIC_API_KEY`, a API responde "ia-desligada" e o site usa as dicas prontas.
 
-Sem o back-end, o site funciona igual, e a Mentora responde por regras. A conta de demonstração da Cida continua só no navegador.
+Tudo isso cabe no plano gratuito do Firebase (Spark). Sem o back-end, o site funciona igual, e a Mentora responde por regras. A conta de demonstração da Cida continua só no navegador.
 
 ## Dados e privacidade
 
