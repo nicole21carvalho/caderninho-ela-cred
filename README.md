@@ -1,5 +1,7 @@
 # Caderninho Ela Cred
 
+**Versão web com login e banco de dados (Firebase):** https://caderninho-ela-cred.web.app (código no branch `firebase`).
+
 Protótipo da equipe **HEXACRED** para o Hackathon Conectadas (dezembro de 2026), desafio **Crédito sem Barreiras**.
 
 O Caderninho organiza o dinheiro de quem empreende em casa e transforma o dia a dia em um **Passaporte Financeiro**, sem exigir CNPJ nem conta em banco. O crédito é opcional, e o uso é gratuito.
