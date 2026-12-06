@@ -44,6 +44,11 @@ if (cfg && cfg.apiKey) {
     save(auth.currentUser.uid, k, u).catch(e => console.warn('Firestore', e));
   }
   addEventListener('pagehide', flush);
+  // Na versão web as contas ficam na nuvem, não só no navegador.
+  document.querySelectorAll('p.note').forEach(n => {
+    if (n.textContent.includes('As contas ficam salvas só neste navegador'))
+      n.textContent = n.textContent.replace('As contas ficam salvas só neste navegador.', 'Sua conta fica guardada com segurança no Firebase e abre em qualquer aparelho. A conta de demonstração da Cida fica só neste navegador.');
+  });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
 
   window.FB = {
