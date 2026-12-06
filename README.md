@@ -1,76 +1,127 @@
 # Caderninho Ela Cred
 
-**Versão web com login e banco de dados (Firebase):** https://caderninho-ela-cred.web.app (código no branch `firebase`).
+> Seu caderninho de vendas, que vira seu Passaporte Financeiro.
 
-Protótipo da equipe **HEXACRED** para o Hackathon Conectadas (dezembro de 2026), desafio **Crédito sem Barreiras**.
+Protótipo da equipe **HexaCred** ("Seis mulheres, infinitas possibilidades") para o **Hackathon Conectadas** (Brasília, dezembro de 2026), desafio **Crédito sem Barreiras**.
 
 O Caderninho organiza o dinheiro de quem empreende em casa e transforma o dia a dia em um **Passaporte Financeiro**, sem exigir CNPJ nem conta em banco. O crédito é opcional, e o uso é gratuito.
 
-- Protótipo publicado: https://claude.ai/artifact/RXzYKxVmgMj6EMzzNZ1XjX
-- Ficha da Solução: [docs/Ficha-da-Solucao-Caderninho-Ela-Cred.pdf](docs/Ficha-da-Solucao-Caderninho-Ela-Cred.pdf)
+## Links
 
-## O que tem no site
+| | |
+| --- | --- |
+| Versão web (login e banco de dados) | https://caderninho-ela-cred.web.app |
+| Protótipo no Claude | https://claude.ai/artifact/RXzYKxVmgMj6EMzzNZ1XjX |
+| Ficha da Solução (Anexo I) | [docs/ficha/anexo-i-ficha-da-solucao.pdf](docs/ficha/anexo-i-ficha-da-solucao.pdf) |
+| Ficha detalhada | [docs/ficha/ficha-da-solucao-detalhada.pdf](docs/ficha/ficha-da-solucao-detalhada.pdf) |
+
+**Demo:** clique em **Entrar como Cida (conta de demonstração)**. A Cida e todos os números são fictícios.
+
+## Sumário
+
+- [O problema](#o-problema)
+- [O que o site faz](#o-que-o-site-faz)
+- [Estrutura do repositório](#estrutura-do-repositório)
+- [Como rodar](#como-rodar)
+- [Arquitetura da versão web](#arquitetura-da-versão-web)
+- [Como publicar](#como-publicar)
+- [Dados e privacidade](#dados-e-privacidade)
+- [Uso de IA e créditos](#uso-de-ia-e-créditos)
+
+## O problema
+
+A mulher que empreende em casa mistura o dinheiro da família e do negócio, não sabe o lucro real e não tem como comprovar a própria atividade. Sem histórico, o crédito é negado ou sai caro: o rotativo do cartão chegou a 428,3% ao ano (Banco Central, mar/2026).
+
+## O que o site faz
 
 | Tela | O que faz |
 | --- | --- |
-| Login e diagnóstico | Cadastro sem CNPJ e diagnóstico de 6 perguntas |
-| Início | Caixa do negócio e da casa, preparação para o crédito (0 a 1000) e atalhos |
-| Primeiros passos | Tour guiado de 4 passos com botão Ouvir |
-| Anotar | Texto, voz, anexo, foto do comprovante e leitura do extrato do banco (PDF, Excel, OFX, CSV, TXT) |
+| Login e diagnóstico | Cadastro sem CNPJ e diagnóstico inicial de 6 perguntas |
+| Início | Caixa do negócio e da casa, medidor de preparação para o crédito (0 a 1000), atalhos e mentora |
+| Primeiros passos | Tour guiado de 4 passos, com botão Ouvir |
+| Anotar | Vendas e gastos por texto ou voz, anexo, foto do comprovante e leitura do extrato do banco (PDF, Excel, OFX, CSV, TXT) |
 | Preço | Preço justo com insumos, mão de obra, despesas fixas e lucro |
-| Conquista | Plano de Conquista: objetivo vira meta de vendas |
+| Conquista | Plano de Conquista: um objetivo vira meta de vendas, com o custo unitário vindo da aba Preço |
 | Registros | Entradas, saídas e saldo por dia, gastos por categoria e download em .csv |
 | Passaporte | Passaporte Financeiro em PDF, compartilhado só com autorização |
+| Cursos | Se capacite gratuitamente: agenda de exemplo com cursos gratuitos de parceiros |
+
+Acessibilidade: tema claro e escuro, ajuste de fonte, alto contraste, leitura em voz alta, navegação por teclado e menu inferior no celular.
+
+## Estrutura do repositório
+
+```
+.
+├── site/
+│   └── index.html              O site completo (HTML, CSS e JS puro). É o mesmo arquivo publicado no Claude
+├── web/                        Versão web publicada no Firebase Hosting
+│   ├── firebase-config.js      Configuração pública do projeto Firebase
+│   ├── fb.js                   Login (Authentication) e dados de cada conta (Firestore)
+│   ├── compat.js               Substitui recursos do Claude: download, ditado e Mentora
+│   └── icons/                  Favicon e ícones para celular
+├── backend/                    API em Java 21 com Spring Boot (Mentora)
+├── scripts/
+│   └── build-web.mjs           Gera web/index.html a partir de site/index.html
+├── docs/
+│   └── ficha/                  Ficha da Solução (Anexo I) e ficha detalhada
+├── firebase.json               Configuração do Hosting e do Firestore
+├── firestore.rules             Cada usuária só lê e grava o próprio documento
+├── render.yaml                 Publicação gratuita do back-end no Render
+└── .github/workflows/
+    └── deploy.yml              Publica o site a cada push na main e compila o back-end
+```
 
 ## Como rodar
 
-É um único arquivo HTML, em JavaScript puro e sem build. Abra o `index.html` no navegador.
-Conta de demonstração: botão **Entrar como Cida** (dados fictícios).
+**Site:** abra `site/index.html` no navegador. Não precisa de build nem de servidor.
 
-Alguns recursos usam a plataforma de artifacts do Claude e funcionam completos só no link publicado: ditado por voz, Mentora com IA e download do PDF. Fora dela, a Mentora responde por regras.
+**Versão web localmente:**
 
-## Versão web com Firebase e back-end em Java
+```bash
+node scripts/build-web.mjs        # gera web/index.html
+npx firebase-tools serve --only hosting
+```
+
+**Back-end:**
+
+```bash
+cd backend
+mvn spring-boot:run               # http://localhost:8080/api/health
+```
+
+## Arquitetura da versão web
 
 ```
 navegador ── Firebase Hosting (web/) ──► site
-    ├── Render (plano gratuito): backend/ (Java 21, Spring Boot)
-    │        └── Claude (Mentora com IA, opcional: só se houver chave)
-    ├── Firebase Authentication (login por e-mail e senha)
-    └── Cloud Firestore (users/{uid}: o caderninho de cada empreendedora)
+    ├── Firebase Authentication       login por e-mail e senha
+    ├── Cloud Firestore               users/{uid}: o caderninho de cada empreendedora
+    └── Render (plano gratuito)       backend/: POST /api/mentora (exige login), GET /api/health
+             └── Claude               Mentora com IA, opcional (só com ANTHROPIC_API_KEY)
 ```
 
-| Pasta ou arquivo | O que é |
-| --- | --- |
-| `index.html` | O site. É o mesmo arquivo publicado no Claude |
-| `web/` | Arquivos extras da versão web: configuração do Firebase, login e banco (`fb.js`) e substitutos dos recursos do Claude (`compat.js`) |
-| `scripts/build-web.mjs` | Gera `web/index.html` a partir do `index.html` |
-| `backend/` | API em Java 21 com Spring Boot: `POST /api/mentora` (exige login) e `GET /api/health` |
-| `firestore.rules` | Cada usuária só lê e grava o próprio documento |
-| `.github/workflows/deploy.yml` | Publica o site a cada push na `main` e compila o back-end |
+Tudo cabe nos planos gratuitos. Sem o back-end, o site funciona igual, e a Mentora responde com dicas prontas.
 
-### Como publicar
+## Como publicar
 
-1. No [console do Firebase](https://console.firebase.google.com), crie o projeto `caderninho-ela-cred`. Depois ative Authentication (E-mail/senha) e Firestore (região `southamerica-east1`).
-2. Cole o `firebaseConfig` do app Web em `web/firebase-config.js`.
-3. Publique as regras: `firebase deploy --only firestore:rules`.
-4. Site: `firebase deploy --only hosting`, ou automático pelo GitHub Actions com o segredo `FIREBASE_SERVICE_ACCOUNT`.
-5. Back-end no [Render](https://render.com), plano gratuito e sem cartão: New > Blueprint > este repositório (usa o `render.yaml`). Depois copie o endereço do serviço (ex.: `https://caderninho-api.onrender.com`) para `window.API_URL` em `web/firebase-config.js`.
-   - No plano gratuito, o serviço dorme após uns 15 minutos sem uso, e a primeira chamada leva cerca de 1 minuto. Abra `/api/health` antes de uma apresentação.
-   - A API confere o token de login do Firebase em cada chamada, só com o ID do projeto (sem arquivo de credencial).
-   - A IA é opcional e paga por uso. Sem `ANTHROPIC_API_KEY`, a API responde "ia-desligada" e o site usa as dicas prontas.
-
-Tudo isso cabe no plano gratuito do Firebase (Spark). Sem o back-end, o site funciona igual, e a Mentora responde por regras. A conta de demonstração da Cida continua só no navegador.
+1. **Firebase (plano Spark):** projeto `caderninho-ela-cred`, com Authentication (e-mail e senha) e Firestore em `southamerica-east1`. As regras estão em `firestore.rules`.
+2. **Site:** cada push na `main` publica pelo GitHub Actions, usando o segredo `FIREBASE_SERVICE_ACCOUNT`. Para publicar à mão: `firebase deploy --only hosting`.
+3. **Back-end (opcional):** no [Render](https://render.com), New > Blueprint > este repositório. Depois coloque o endereço do serviço em `window.API_URL`, no arquivo `web/firebase-config.js`.
+   - No plano gratuito, o serviço dorme depois de uns 15 minutos sem uso, e a primeira chamada leva cerca de 1 minuto.
+   - A API confere o token de login do Firebase em cada chamada.
+   - A IA é paga por uso. Sem `ANTHROPIC_API_KEY`, a API responde "ia-desligada".
+4. **Protótipo no Claude:** publique o arquivo `site/index.html`.
 
 ## Dados e privacidade
 
-- A Cida e todos os números são fictícios.
+- Só dados fictícios ou públicos.
 - No link do Claude, os dados ficam só no navegador. Na versão web, cada conta fica no Firestore, protegida pelas regras. O extrato é sempre lido no próprio aparelho.
-- O Passaporte não é promessa de crédito: é documentação complementar.
+- O Passaporte não é promessa de crédito: é documentação complementar, compartilhada só com autorização.
 
-## Uso de IA
+## Uso de IA e créditos
 
-O código, os cálculos e os textos foram feitos com apoio do Claude (Anthropic). A equipe revisou e responde pelo conteúdo.
+- **Claude (Anthropic):** apoio na criação do código, dos cálculos e dos textos. A equipe revisou e responde pelo conteúdo.
+- **ChatGPT (OpenAI):** organização da apresentação.
+- **Mentora com IA (Claude):** responde dúvidas com base nos números da empreendedora.
+- O Plano de Conquista, o preço e o Passaporte são calculados por fórmulas, sem IA.
 
-## Créditos
-
-jsPDF (MIT), SheetJS (Apache 2.0), PDF.js (Apache 2.0), fontes Figtree e Kalam (SIL OFL). As bibliotecas são carregadas por CDN.
+Bibliotecas: jsPDF (MIT), SheetJS (Apache 2.0) e PDF.js (Apache 2.0), carregadas por CDN. Fontes: Figtree e Kalam (SIL OFL). Firebase (Google) e Spring Boot (Apache 2.0).
