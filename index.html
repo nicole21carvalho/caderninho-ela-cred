@@ -448,6 +448,19 @@ main{max-width:var(--W)}
 @media(prefers-reduced-motion:reduce){.tspot,.tcard{transition:none}}
 .ib.js-tour svg,.ib.js-tour svg *{fill:none!important;stroke:currentColor;stroke-width:2}
 @media(max-width:380px){.top .ib.js-tour{display:none}}
+
+/* ===== Se capacite gratuitamente ===== */
+.evwarn{background:color-mix(in srgb,var(--roxo,#6d358d) 8%,var(--card,#fff));border:1px solid color-mix(in srgb,var(--roxo,#6d358d) 30%,transparent);border-radius:12px;padding:10px 14px;font-size:14px;margin:0 0 14px}
+.evs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px}
+.ev{display:grid;grid-template-columns:64px minmax(0,1fr);gap:6px 14px;align-items:start;background:var(--card,#fff);border:1px solid var(--line,#e3e8f5);border-radius:16px;padding:14px 16px}
+.evd{background:linear-gradient(135deg,#1f45d1,#6d358d);color:#fff;border-radius:12px;text-align:center;padding:8px 0;line-height:1.1}
+.evd b{display:block;font:800 24px Figtree,sans-serif}.evd span{font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.evt{margin:0 0 4px;font-weight:800;font-size:16px}.evb .note{margin:0}
+.evc{display:inline-block;margin:8px 0 0;font-size:12.5px;font-weight:700;color:var(--pen);border:1px solid currentColor;border-radius:999px;padding:2px 10px}
+.evf{color:light-dark(#0f7a3d,#5fd18f);font-weight:700}
+.evl{grid-column:2;width:auto;justify-self:start;min-height:40px;padding:8px 14px}
+@media(max-width:700px){nav.nav{gap:0}nav.nav a{min-width:0;padding-inline:0;font-size:10.5px;letter-spacing:-.01em}nav.nav a span{max-width:100%;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:400px){nav.nav a{font-size:9.5px}}
 </style>
 </head>
 <body>
@@ -514,6 +527,7 @@ main{max-width:var(--W)}
     <a href="#conquista" data-v="conquista"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg><span>Conquista</span></a>
     <a href="#fluxo" data-v="fluxo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v17H4zM4 9h16M9 3v3M15 3v3M8 13h3M8 17h6"/></svg><span>Registros</span></a>
     <a href="#passaporte" data-v="passaporte"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h3"/></svg><span>Passaporte</span></a>
+    <a href="#cursos" data-v="cursos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg><span>Cursos</span></a>
   </nav>
   <main id="conteudo" tabindex="-1">
     <section id="v-inicio">
@@ -700,7 +714,7 @@ main{max-width:var(--W)}
           <div class="sugg" id="c-fromp"></div>
           <div class="pg">
             <div><label class="f" for="c-preco">Preço de venda por unidade (R$)</label><input type="text" inputmode="decimal" id="c-preco" aria-describedby="e-preco"><p class="err" id="e-preco"></p></div>
-            <div><label class="f" for="c-custo">Custo por unidade (R$)</label><input type="text" inputmode="decimal" id="c-custo" aria-describedby="h-custo e-custo"><p class="note" id="h-custo" style="margin:4px 0 0">Materiais, embalagem, taxas da maquininha e tudo que gasta a cada venda.</p><p class="err" id="e-custo"></p></div>
+            <div><label class="f" for="c-custo">Custo por unidade (R$)</label><input type="text" inputmode="decimal" id="c-custo" aria-describedby="h-custo e-custo"><p class="note" id="h-custo" style="margin:4px 0 0">Se o produto está na aba Preço, este é o custo unitário calculado lá e se atualiza sozinho. Se não está, coloque quanto gasta para fazer cada unidade.</p><p class="err" id="e-custo"></p></div>
           </div>
           <fieldset style="border:0;padding:0;margin:14px 0 0"><legend style="font-weight:600;font-size:15px;margin-bottom:6px">Em quantos dias?</legend>
             <div class="seg-w" id="c-prazos"><button type="button" data-d="7">7 dias</button><button type="button" data-d="15">15 dias</button><button type="button" data-d="30">30 dias</button><button type="button" data-d="60">60 dias</button><button type="button" data-d="90">90 dias</button></div>
@@ -777,11 +791,16 @@ main{max-width:var(--W)}
         </div>
       </div>
     </section>
+    <section id="v-cursos" hidden>
+      <div class="hi"><div><p class="note" style="margin:0 0 4px;font-weight:600">Ela Cred · Trilha de capacitação</p><h2 tabindex="-1">Se capacite gratuitamente</h2><p class="note" style="max-width:62ch">Cursos e encontros gratuitos para empreendedoras, de parceiros como Sebrae, Santander, DIO e hubs de empreendedorismo. A gente indica, e quem oferece é cada organizador.</p></div></div>
+      <p class="evwarn">Agenda de exemplo do protótipo: as datas e os títulos são ilustrativos. Confira a programação no site de cada organizador.</p>
+      <ul class="evs"><li class="ev"><div class="evd" aria-hidden="true"><b>09</b><span>dez</span></div><div class="evb"><p class="evt">Organize o caixa do seu negócio</p><p class="note">Sebrae · On-line · 09/12 às 19h · <span class="evf">Gratuito</span></p><p class="evc">Finanças</p></div><a class="btn ghost evl" href="https://sebrae.com.br/sites/PortalSebrae/cursosonline" target="_blank" rel="noopener">Ver detalhes<span class="sr"> de Organize o caixa do seu negócio (abre em nova aba)</span></a></li><li class="ev"><div class="evd" aria-hidden="true"><b>11</b><span>dez</span></div><div class="evb"><p class="evt">Encontro de empreendedoras: vender mais no WhatsApp</p><p class="note">Hub de empreendedorismo · Presencial · Brasília (DF) · 11/12 às 14h · <span class="evf">Gratuito</span></p><p class="evc">Vendas</p></div><a class="btn ghost evl" href="https://www.google.com/search?q=eventos+gratuitos+empreendedoras+Bras%C3%ADlia" target="_blank" rel="noopener">Ver detalhes<span class="sr"> de Encontro de empreendedoras: vender mais no WhatsApp (abre em nova aba)</span></a></li><li class="ev"><div class="evd" aria-hidden="true"><b>15</b><span>dez</span></div><div class="evb"><p class="evt">Educação financeira para o seu negócio</p><p class="note">Santander Open Academy · On-line · 15/12 às 20h · <span class="evf">Gratuito</span></p><p class="evc">Finanças</p></div><a class="btn ghost evl" href="https://www.santanderopenacademy.com/" target="_blank" rel="noopener">Ver detalhes<span class="sr"> de Educação financeira para o seu negócio (abre em nova aba)</span></a></li><li class="ev"><div class="evd" aria-hidden="true"><b>17</b><span>dez</span></div><div class="evb"><p class="evt">Primeiros passos no digital: redes sociais e Pix</p><p class="note">DIO · On-line · 17/12 às 19h · <span class="evf">Gratuito</span></p><p class="evc">Digital</p></div><a class="btn ghost evl" href="https://www.dio.me/" target="_blank" rel="noopener">Ver detalhes<span class="sr"> de Primeiros passos no digital: redes sociais e Pix (abre em nova aba)</span></a></li><li class="ev"><div class="evd" aria-hidden="true"><b>22</b><span>dez</span></div><div class="evb"><p class="evt">Como formar preço e calcular o lucro</p><p class="note">Sebrae · On-line · 22/12 às 10h · <span class="evf">Gratuito</span></p><p class="evc">Preço</p></div><a class="btn ghost evl" href="https://sebrae.com.br/sites/PortalSebrae/cursosonline" target="_blank" rel="noopener">Ver detalhes<span class="sr"> de Como formar preço e calcular o lucro (abre em nova aba)</span></a></li><li class="ev"><div class="evd" aria-hidden="true"><b>08</b><span>jan</span></div><div class="evb"><p class="evt">Crédito consciente: quando vale a pena pegar</p><p class="note">Hub de empreendedorismo · Presencial · Brasília (DF) · 08/01 às 15h · <span class="evf">Gratuito</span></p><p class="evc">Crédito</p></div><a class="btn ghost evl" href="https://www.google.com/search?q=microcr%C3%A9dito+orientado+empreendedoras" target="_blank" rel="noopener">Ver detalhes<span class="sr"> de Crédito consciente: quando vale a pena pegar (abre em nova aba)</span></a></li></ul>
+    </section>
   </main>
   <footer class="foot">
     <div class="foot-in">
-      <div class="fcol fbrand"><div class="logo"><i>C</i><span>Ela Cred · Caderninho</span></div><p>Organiza o dinheiro de quem empreende em casa e transforma o dia a dia em histórico para o crédito.</p><p class="fslo">Seis mulheres, infinitas possibilidades.</p></div>
-      <div class="fcol"><h4>Caderninho</h4><a href="#anotar">Anotar</a><a href="#preco">Preço</a><a href="#conquista">Conquista</a><a href="#fluxo">Registros diários</a><a href="#passaporte">Passaporte Financeiro</a></div>
+      <div class="fcol fbrand"><div class="logo"><i>C</i><span>Ela Cred · Caderninho</span></div><p>Organiza o dinheiro de quem empreende em casa e transforma o dia a dia em histórico para o crédito.</p><p class="fslo">HexaCred - Seis mulheres, infinitas possibilidades</p></div>
+      <div class="fcol"><h4>Caderninho</h4><a href="#anotar">Anotar</a><a href="#preco">Preço</a><a href="#conquista">Conquista</a><a href="#fluxo">Registros diários</a><a href="#passaporte">Passaporte Financeiro</a><a href="#cursos">Se capacite gratuitamente</a></div>
       <div class="fcol"><h4>Ajuda</h4><button type="button" class="flink js-tour">Primeiros passos</button><button type="button" class="flink js-a11y" aria-expanded="false" aria-controls="a11y">Acessibilidade</button><button type="button" class="flink js-theme">Tema claro ou escuro</button><a href="#diagnostico">Refazer diagnóstico</a></div>
       <div class="fcol"><h4>Seus dados</h4><p>Ficam só neste navegador. O Passaporte é compartilhado apenas com a sua autorização.</p><p>Crédito é opcional e o uso do Caderninho é gratuito.</p></div>
     </div>
@@ -966,17 +985,18 @@ function enter(k){
   $('auth').hidden=true;$('authbar').hidden=true;$('app').hidden=false;$('whoname').textContent=u.name;
   const cp=x=>JSON.parse(JSON.stringify(x));if(!u.prods||(u.demo&&u.prods.some(x=>!x.itens)))u.prods=u.demo?cp(PDEF):[{...cp(PDEF[0]),nome:'Produto exemplo'}];u.prods=u.prods.map(migP);if(!u.cfg)u.cfg=cp(CFGDEF);if(u.demo&&!u.diag)u.diag={a:{sep:1,lucro:1,anota:1,preco:1,divida:0,fin:1},at:Date.now()};curP=0;
   cFill(u.cdraft||CDEMO);editing=null;
-  if(!/^#(inicio|anotar|preco|conquista|fluxo|passaporte|diagnostico)$/.test(location.hash))location.hash='inicio';
+  if(!/^#(inicio|anotar|preco|conquista|fluxo|passaporte|diagnostico|cursos)$/.test(location.hash))location.hash='inicio';
   route();render();maybeTour();
 }
 function logout(){persist();try{window.FB&&FB.signOut()}catch(e){}cur=null;store.session=null;persist();$('app').hidden=true;$('auth').hidden=false;$('authbar').hidden=false;routed=false;$('in-pass').value='';tab(false);history.replaceState(null,'',location.pathname+location.search)}
 let routed=false;
 function route(){
-  if(!cur)return;let v=(location.hash||'#inicio').slice(1);if(v==='relatorio'){location.hash='passaporte';return}if(v==='pix'){location.hash='fluxo';return}if(!['inicio','anotar','preco','conquista','fluxo','passaporte','diagnostico'].includes(v))v='inicio';
-  ['inicio','anotar','preco','conquista','fluxo','passaporte','diagnostico'].forEach(x=>{$('v-'+x).hidden=x!==v});
+  if(!cur)return;let v=(location.hash||'#inicio').slice(1);if(v==='relatorio'){location.hash='passaporte';return}if(v==='pix'){location.hash='fluxo';return}if(!['inicio','anotar','preco','conquista','fluxo','passaporte','diagnostico','cursos'].includes(v))v='inicio';
+  ['inicio','anotar','preco','conquista','fluxo','passaporte','diagnostico','cursos'].forEach(x=>{$('v-'+x).hidden=x!==v});
   document.querySelectorAll('nav.nav a').forEach(a=>{a.classList.toggle('on',a.dataset.v===v);if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(routed){const h=$('v-'+v).querySelector('h2');if(h)h.focus({preventScroll:true})}routed=true;
   if(v==='anotar'){const M=$('msgs');M.scrollTop=M.scrollHeight}
+  if(v==='conquista')cSync();
   scrollTo(0,0);
 }
 addEventListener('hashchange',route);
@@ -1078,6 +1098,7 @@ function render(){
   $('mtips').innerHTML=tips.slice(0,3).map(t=>'<li>'+esc(t)+'</li>').join('');
   renderDiag();renderPrice();renderConq();renderConqList();
   $('c-fromp').innerHTML=(u.prods||[]).length?'<span class="note" style="width:100%">Usar preço e custo da aba Preço:</span>'+u.prods.map((p,i)=>'<button type="button" class="chip" data-cp="'+i+'">'+esc(p.nome)+'</button>').join(''):'';
+  cSync();
   const cs=conqSummary();$('pconq').innerHTML=cs.n?'<h3 style="margin-top:20px">Conquistas</h3><p>'+cs.done+' de '+cs.n+' conquistas alcançadas'+(cs.done?', somando '+RC(cs.val):'')+'. Isso mostra planejamento e disciplina na sua evolução, mas não altera a nota de preparação para o crédito.</p>':'';
   persist();
 }
@@ -1402,6 +1423,9 @@ const IC={
  trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>'};
 const ico=(n,c)=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:'+(c||'currentColor')+'">'+IC[n]+'</svg>';
 const OBJ={divida:'pagar uma dívida',fornecedor:'pagar um fornecedor',equipamento:'comprar um equipamento',investir:'investir no negócio',reserva:'criar uma reserva financeira',sonho:'realizar um sonho',outro:''};
+function cSync(){const u=U();if(!u||!(u.prods||[]).length)return;const nm=($('c-prod').value||'').trim().toLowerCase();if(!nm)return;
+  const p=u.prods.find(x=>(x.nome||'').trim().toLowerCase()===nm);if(!p)return;const v=pfmt(calc(p).unit.toFixed(2));
+  if($('c-custo').value!==v&&document.activeElement!==$('c-custo')){$('c-custo').value=v;u.cdraft=cRead();renderConq()}}
 const CDEMO={obj:'divida',outro:'',valor:'5.000,00',prod:'brownie',preco:'15,00',custo:'5,00',dias:'15',cap:'25',outros:'0,00'};
 const CF=['valor','prod','preco','custo','dias','cap','outros','outro'];
 const cents=s=>Math.round(pnum(s)*100);
@@ -1472,7 +1496,7 @@ $('c-obj').onchange=()=>{$('c-outro-w').hidden=$('c-obj').value!=='outro';U().cd
 $('c-prazos').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;$('c-dias').value=b.dataset.d;U().cdraft=cRead();renderConq()};
 $('c-demo').onclick=()=>{editing=null;cFill(CDEMO);U().cdraft=cRead();renderConq();$('c-msg').textContent='Exemplo carregado.'};
 $('c-clear').onclick=()=>{editing=null;cFill({obj:'divida',outro:'',valor:'',prod:'',preco:'',custo:'',dias:'',cap:'',outros:''});U().cdraft=cRead();renderConq();$('c-msg').textContent='Formulário limpo.';$('c-valor').focus()};
-$('c-fromp').onclick=e=>{const b=e.target.closest('[data-cp]');if(!b)return;const p=U().prods[+b.dataset.cp],c=calc(p);$('c-prod').value=p.nome.toLowerCase();$('c-preco').value=pfmt(p.atual.toFixed(2));$('c-custo').value=pfmt(c.cost.toFixed(2));U().cdraft=cRead();renderConq();$('c-msg').textContent='Preço e custo de '+p.nome.toLowerCase()+' vieram da aba Preço.'};
+$('c-fromp').onclick=e=>{const b=e.target.closest('[data-cp]');if(!b)return;const p=U().prods[+b.dataset.cp],c=calc(p);$('c-prod').value=p.nome.toLowerCase();$('c-preco').value=pfmt(p.atual.toFixed(2));$('c-custo').value=pfmt(c.unit.toFixed(2));U().cdraft=cRead();renderConq();$('c-msg').textContent='Preço e custo de '+p.nome.toLowerCase()+' vieram da aba Preço.'};
 $('cform').onsubmit=e=>{e.preventDefault();const o=cRead(),er=cValidate(o);if(Object.keys(er).length){renderConq();$('c-msg').textContent='Corrija os campos marcados para salvar.';const f=CF.find(k=>er[k]);if(f)$('c-'+f).focus();return}
   const c=cCalc(o),u=U();u.conqs=u.conqs||[];const base={nome:objName(o).replace(/^./,x=>x.toUpperCase()),prod:o.prod.trim(),valor:c.valor,qtd:c.qtd,mc:c.mc,proj:c.pct,dias:c.dias,form:o};
   if(editing!=null&&u.conqs[editing]){const q=u.conqs[editing];Object.assign(q,base,{fim:q.inicio+c.dias*DAY});$('c-msg').textContent='Plano atualizado.'}

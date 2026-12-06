@@ -49,6 +49,9 @@ if (cfg && cfg.apiKey) {
     if (n.textContent.includes('As contas ficam salvas só neste navegador'))
       n.textContent = n.textContent.replace('As contas ficam salvas só neste navegador.', 'Sua conta fica guardada com segurança no Firebase e abre em qualquer aparelho. A conta de demonstração da Cida fica só neste navegador.');
   });
+  document.querySelectorAll('.foot .fcol p').forEach(n => {
+    if (n.textContent.startsWith('Ficam só neste navegador.')) n.textContent = n.textContent.replace('Ficam só neste navegador.', 'Ficam guardados no Firebase, protegidos pelo seu login.');
+  });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
 
   window.FB = {
