@@ -1,7 +1,7 @@
 name: Publicar no Firebase Hosting
 on:
   push:
-    branches: [main]
+    branches: [main, firebase]
   workflow_dispatch:
 jobs:
   hosting:
