@@ -1,0 +1,14 @@
+# Render (plano gratuito): New > Blueprint > escolha este repositório.
+services:
+  - type: web
+    name: caderninho-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: FIREBASE_PROJECT_ID
+        value: caderninho-ela-cred
+      - key: ANTHROPIC_API_KEY
+        sync: false

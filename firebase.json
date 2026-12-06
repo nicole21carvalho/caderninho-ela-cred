@@ -1,0 +1,26 @@
+{
+  "hosting": {
+    "public": "web",
+    "predeploy": [
+      "node scripts/build-web.mjs"
+    ],
+    "ignore": [
+      "firebase.json",
+      "**/.*"
+    ],
+    "headers": [
+      {
+        "source": "**/*.@(js|html)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      }
+    ]
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}
